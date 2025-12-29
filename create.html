@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee - HashMicro CRUD</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <a href="index.html" class="logo">HashMicro CRUD</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="create.html" class="active">Add Employee</a></li>
+                    <li><a href="#" @click="refreshPage">Reports</a></li>
+                    <li><a href="#" @click="refreshPage">Settings</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header fade-in-up">
+                <h1 class="page-title">Add New Employee</h1>
+                <a href="index.html" class="btn btn-outline">
+                    ← Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card fade-in-up">
+                <div class="card-header">
+                    <h2 class="card-title">Employee Information</h2>
+                </div>
+                <div class="card-body">
+                    <form @submit.prevent="saveEmployee">
+                        <!-- Personal Information -->
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="color: var(--navy); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--red);">
+                                👤 Personal Information
+                            </h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name *</label>
+                                    <input 
+                                        type="text" 
+                                        class="form-control" 
+                                        v-model="employee.name"
+                                        placeholder="Enter full name"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email Address *</label>
+                                    <input 
+                                        type="email" 
+                                        class="form-control" 
+                                        v-model="employee.email"
+                                        placeholder="Enter email address"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number</label>
+                                    <input 
+                                        type="tel" 
+                                        class="form-control" 
+                                        v-model="employee.phone"
+                                        placeholder="Enter phone number"
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Date of Birth</label>
+                                    <input 
+                                        type="date" 
+                                        class="form-control" 
+                                        v-model="employee.dateOfBirth"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Employment Information -->
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="color: var(--navy); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--orange);">
+                                🏢 Employment Information
+                            </h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Department *</label>
+                                    <select class="form-control" v-model="employee.department" required>
+                                        <option value="">Select Department</option>
+                                        <option value="Engineering">Engineering</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Sales">Sales</option>
+                                        <option value="HR">Human Resources</option>
+                                        <option value="Finance">Finance</option>
+                                        <option value="Operations">Operations</option>
+                                        <option value="Customer Support">Customer Support</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Position *</label>
+                                    <input 
+                                        type="text" 
+                                        class="form-control" 
+                                        v-model="employee.position"
+                                        placeholder="Enter job position"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Salary *</label>
+                                    <input 
+                                        type="number" 
+                                        class="form-control" 
+                                        v-model="employee.salary"
+                                        placeholder="Enter salary amount"
+                                        min="0"
+                                        step="1000"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Start Date *</label>
+                                    <input 
+                                        type="date" 
+                                        class="form-control" 
+                                        v-model="employee.startDate"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Employment Type</label>
+                                    <select class="form-control" v-model="employee.employmentType">
+                                        <option value="Full-time">Full-time</option>
+                                        <option value="Part-time">Part-time</option>
+                                        <option value="Contract">Contract</option>
+                                        <option value="Intern">Intern</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Status</label>
+                                    <select class="form-control" v-model="employee.status">
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                        <option value="Pending">Pending</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div style="margin-bottom: 2rem;">
+                            <h3 style="color: var(--navy); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--navy);">
+                                📝 Additional Information
+                            </h3>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <textarea 
+                                    class="form-control" 
+                                    v-model="employee.address"
+                                    placeholder="Enter full address"
+                                    rows="3"
+                                    style="resize: vertical;"
+                                ></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Notes</label>
+                                <textarea 
+                                    class="form-control" 
+                                    v-model="employee.notes"
+                                    placeholder="Any additional notes or comments"
+                                    rows="3"
+                                    style="resize: vertical;"
+                                ></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div style="display: flex; gap: 1rem; justify-content: flex-end; padding-top: 2rem; border-top: 1px solid var(--gray-medium);">
+                            <a href="index.html" class="btn btn-outline">
+                                ❌ Cancel
+                            </a>
+                            <button type="button" class="btn btn-secondary" @click="resetForm">
+                                🔄 Reset Form
+                            </button>
+                            <button type="submit" class="btn btn-success" :disabled="isSubmitting">
+                                <span v-if="isSubmitting" class="loading"></span>
+                                {{ isSubmitting ? 'Saving...' : '💾 Save Employee' }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Preview Card -->
+            <div class="card slide-in-right" v-if="employee.name || employee.email">
+                <div class="card-header">
+                    <h3 class="card-title">Employee Preview</h3>
+                </div>
+                <div class="card-body">
+                    <div style="display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--orange)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.5rem;">
+                            {{ employee.name ? employee.name.charAt(0) : '?' }}
+                        </div>
+                        <div>
+                            <h4 style="color: var(--navy); margin-bottom: 0.25rem;">{{ employee.name || 'Employee Name' }}</h4>
+                            <p style="color: var(--gray-dark); margin-bottom: 0.25rem;">{{ employee.position || 'Position' }} - {{ employee.department || 'Department' }}</p>
+                            <p style="color: var(--gray-dark); font-size: 0.875rem;">{{ employee.email || 'email@example.com' }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const { createApp } = Vue;
+
+            const app = createApp({
+                data() {
+                    return {
+                        isSubmitting: false,
+                        employee: {
+                            name: '',
+                            email: '',
+                            phone: '',
+                            dateOfBirth: '',
+                            department: '',
+                            position: '',
+                            salary: '',
+                            startDate: '',
+                            employmentType: 'Full-time',
+                            status: 'Active',
+                            address: '',
+                            notes: ''
+                        }
+                    }
+                },
+                methods: {
+                    saveEmployee() {
+                        this.isSubmitting = true;
+                        
+                        setTimeout(() => {
+                            alert('✅ Employee saved successfully!');
+                            this.isSubmitting = false;
+                            window.location.href = 'index.html';
+                        }, 1500);
+                    },
+                    resetForm() {
+                        this.employee = {
+                            name: '',
+                            email: '',
+                            phone: '',
+                            dateOfBirth: '',
+                            department: '',
+                            position: '',
+                            salary: '',
+                            startDate: '',
+                            employmentType: 'Full-time',
+                            status: 'Active',
+                            address: '',
+                            notes: ''
+                        };
+                    },
+                    refreshPage() {
+                        window.location.reload();
+                    }
+                }
+            });
+
+            app.mount('#app');
+        });
+    </script>
+</body>
+</html>
